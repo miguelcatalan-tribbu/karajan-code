@@ -643,6 +643,7 @@ export function registerMeta(program, { pkgVersion }) {
     .option("--description <text>", "What happened and what you expected")
     .option("--command <cmd>", "The kj command involved")
     .option("--error <text>", "The error output (it will be sanitized)")
+    .option("--attach <file>", "Image or video for the issue (repeatable). Check it first: kj cannot see what it shows and does not remove its metadata. Without write access to the repo, kj names the files to drag in", (v, acc) => [...acc, v], [])
     .option("--publish", "Create the issue via the gh CLI (confirm with your user first)")
     .option("--force", "Skip the similar-issues check")
     .option("--json", "Machine-readable output")

@@ -146,7 +146,7 @@ See [Gates](/docs/v4/gates/) for how the gates use these and [Governance](/docs/
 | `kj clean` | Garbage-collects stale plans, sessions and HU batches. Dry run unless you pass `--yes`. |
 | `kj sync` | Detects drift between the code and the latest plan. Read-only; `--apply` writes the report back into the Canvas. |
 | `kj telemetry preview\|status` | Shows exactly what telemetry sends and whether it is enabled. It never opens a socket. |
-| `kj report-issue` | Reports a kj bug or friction to the public repo, sanitized. Publishing needs `--publish`. |
+| `kj report-issue` | Reports a kj bug or friction to the public repo, sanitized. Publishing needs `--publish`. `--attach <file>` (repeatable) adds an image or video: gh uploads it if you can write to the repo, else kj names the files to drag into the issue. kj cannot see what an image shows and does not remove its metadata (location, author), so check it first. |
 
 ## Retired in 5.0
 

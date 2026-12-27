@@ -146,7 +146,7 @@ Para ver cómo usan esto los gates, [Gates](/docs/es/v4/gates/); para el modelo 
 | `kj clean` | Recoge planes, sesiones y lotes de HU caducados. Es un simulacro salvo que pases `--yes`. |
 | `kj sync` | Detecta deriva entre el código y el último plan. Solo lectura; `--apply` escribe el informe de vuelta en el Canvas. |
 | `kj telemetry preview\|status` | Muestra exactamente qué envía la telemetría y si está activada. Nunca abre un socket. |
-| `kj report-issue` | Reporta un bug o fricción de kj al repo público, sanitizado. Publicar exige `--publish`. |
+| `kj report-issue` | Reporta un bug o fricción de kj al repo público, sanitizado. Publicar exige `--publish`. `--attach <archivo>` (repetible) añade una imagen o un vídeo: gh lo sube si puedes escribir en el repo; si no, kj dice qué archivos arrastrar a la issue. kj no ve lo que muestra una imagen y no borra sus metadatos (ubicación, autor), así que revísala antes. |
 
 ## Retirados en la 5.0
 
