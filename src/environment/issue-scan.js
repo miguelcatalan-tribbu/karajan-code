@@ -4,6 +4,7 @@
  */
 import { CREDENTIAL_PATTERNS, scanDiff } from "../guards/output-guard.js";
 import { loadPrivacyList, scanText } from "../privacy/scan.js";
+import { sanitize } from "./issue-report.js";
 
 const CREDENTIAL_IDS = new Set(CREDENTIAL_PATTERNS.map((p) => p.id));
 /** Warnings elsewhere, blocking here: the target is public. */
@@ -25,10 +26,22 @@ function credentialHits(text, source) {
     .map(({ id, line }) => ({ type: id, line, masked: "***" }));
 }
 
-function scanDraft({ title, body }, list) {
-  return Object.entries({ title, body }).flatMap(([source, text]) =>
+const WHERE = {
+  title: () => "title",
+  body: (line) => `body line ${line}`,
+  fileNames: (line) => `attachment ${line}`,
+};
+
+function scanDraft(draft, list) {
+  return Object.entries(draft).flatMap(([source, text]) =>
     [...privacyHits(text, source, list), ...credentialHits(text, source)]
-      .map(({ type, line, masked }) => ({ type, where: source === "title" ? "title" : `body line ${line}`, masked })));
+      .map(({ type, line, masked }) => ({ type, where: WHERE[source](line), masked })));
+}
+
+/** gh sends a file's name as it is, so what sanitize() would strip from a text is refused here. */
+function personalNames(fileNames) {
+  return fileNames.flatMap((name, i) =>
+    sanitize(name) === name ? [] : [{ type: "personal-data", where: WHERE.fileNames(i + 1), masked: "***" }]);
 }
 
 /**
@@ -38,7 +51,8 @@ function scanDraft({ title, body }, list) {
  * published (scanText blanks its values, secrets included, before looking for secrets).
  * A corrupt privacy.yml throws (loadPrivacyList): no list, no publishing.
  */
-export function scanIssue({ raw, composed }, { list = loadPrivacyList() } = {}) {
-  const hits = [...scanDraft(raw, { ...list, personal: [] }), ...scanDraft(composed, list)];
+export function scanIssue({ raw, composed, fileNames = [] }, { list = loadPrivacyList() } = {}) {
+  const published = { ...composed, fileNames: fileNames.join("\n") };
+  const hits = [...scanDraft(raw, { ...list, personal: [] }), ...scanDraft(published, list), ...personalNames(fileNames)];
   return Object.values(Object.groupBy(hits, (h) => `${h.where}:${h.type}`)).map(([first]) => first);
 }

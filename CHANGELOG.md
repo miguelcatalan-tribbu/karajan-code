@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **`kj report-issue --attach <file>`** (repeatable) puts images and videos in the issue. With write access to the repo gh uploads them (gh 2.99.0 or later); without it, which is most reporters, the text is published and kj names the files to drag in. kj warns before publishing that it cannot see what a file shows and does not remove its metadata (location, author). It takes png, jpg, jpeg, gif, webp, mp4, mov and webm. A file whose content is not what its extension says is refused, and so is a file name with a secret, a denylisted value or personal data.
+
 ### Fixed
 - **kj never points your agents at a server that lives in a lane**: `kj doctor` run from a lane only warns (it never re-points or removes the `~/.claude.json` entry) and `scripts/install.js` run from a lane writes neither `~/.claude.json` nor `~/.codex/config.toml` (#6284).
 - **`kj commit` refuses a diff over the size limit, whatever way it got its verdict**: a ruling, an older kj or a verdict given before the workflow existed no longer open an oversized commit. Before the commiter runs, `kj commit` asks the same judge as `kj review --staged` and fails with its reason and the split it proposes; HEAD, the index and the card's state stay (#6258).
